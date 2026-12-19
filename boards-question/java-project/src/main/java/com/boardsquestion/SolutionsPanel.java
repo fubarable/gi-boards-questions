@@ -7,16 +7,27 @@ import java.awt.Window;
 import java.awt.event.KeyEvent;
 
 public class SolutionsPanel extends JPanel {
-    // this will be a JPanel that contains summary paragraphs of solutions to the questions, 
+    // this will be a JPanel that contains summary paragraphs of solutions to the
+    // questions,
     // along with information on the best answer.
-    // It will need 3 JTextAreas, one for the 2 AIs used, and one for the actual answer.
-    // The constructor will need a file name passed in, the same one used in the writeProblemModelStringToFile method
-    // of the InputPanel class. This will be the file that the information held in the JTextAreas will be written to. 
-    // It will also need a button to clear the text fields and submit the answer to the file, and a button to go back to the input panel.
-    // Just as in the InputPanel, the JTextAreas will need to be scrollable, and the text should wrap. 
-    // The text areas should be editable, so that the user can make changes to the text before submitting it to the file. The submit button should write the text in the JTextAreas to the file, and then clear the text areas. The back button should take the user back to the input panel.
+    // It will need 3 JTextAreas, one for the 2 AIs used, and one for the actual
+    // answer.
+    // The constructor will need a file name passed in, the same one used in the
+    // writeProblemModelStringToFile method
+    // of the InputPanel class. This will be the file that the information held in
+    // the JTextAreas will be written to.
+    // It will also need a button to clear the text fields and submit the answer to
+    // the file, and a button to go back to the input panel.
+    // Just as in the InputPanel, the JTextAreas will need to be scrollable, and the
+    // text should wrap.
+    // The text areas should be editable, so that the user can make changes to the
+    // text before submitting it to the file. The submit button should write the
+    // text in the JTextAreas to the file, and then clear the text areas. The back
+    // button should take the user back to the input panel.
 
-    // fields 
+    // fields
+    private JTextField ai1TextField;
+    private JTextField ai2TextField;
     private JTextArea ai1TextArea;
     private JTextArea ai2TextArea;
     private JTextArea userAnswerTextArea;
@@ -31,6 +42,10 @@ public class SolutionsPanel extends JPanel {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         int ebGap = 10; // empty border gap
         setBorder(javax.swing.BorderFactory.createEmptyBorder(ebGap, ebGap, ebGap, ebGap));
+
+        // create text fields for AI 1 and AI 2
+        ai1TextField = new JTextField(50);
+        ai2TextField = new JTextField(50);
 
         // create text areas
         ai1TextArea = new JTextArea(10, 50);
@@ -54,13 +69,24 @@ public class SolutionsPanel extends JPanel {
         backButton = new JButton("Back");
 
         // add components to panel
+        JPanel ai1TopPanel = new JPanel(new BorderLayout(5, 0));
+        ai1TopPanel.add(new JLabel("AI 1 Solution:"), BorderLayout.NORTH);
+        ai1TopPanel.add(new JLabel("AI 1 Solution:"), BorderLayout.NORTH);
+        ai1TopPanel.add(new JLabel("AI 1:"), BorderLayout.LINE_START);
+        ai1TopPanel.add(ai1TextField, BorderLayout.CENTER);
         JPanel ai1Panel = new JPanel(new BorderLayout());
-        ai1Panel.add(new JLabel("AI 1 Solution:"), BorderLayout.NORTH);
+        ai1Panel.add(ai1TopPanel, BorderLayout.NORTH);
         ai1Panel.add(ai1ScrollPane, BorderLayout.CENTER);
         add(ai1Panel);
 
+        JPanel ai2TopPanel = new JPanel(new BorderLayout(5, 0));
+        ai2TopPanel.add(new JLabel("AI 2 Solution:"), BorderLayout.NORTH);
+        ai2TopPanel.add(new JLabel("AI 2:"), BorderLayout.LINE_START);
+        ai2TopPanel.add(ai2TextField, BorderLayout.CENTER);
+
         JPanel ai2Panel = new JPanel(new BorderLayout());
-        ai2Panel.add(new JLabel("AI 2 Solution:"), BorderLayout.NORTH);
+        ai2Panel.add(ai2TopPanel, BorderLayout.NORTH);
+        // ai2Panel.add(new JLabel("AI 2 Solution:"), BorderLayout.NORTH);
         ai2Panel.add(ai2ScrollPane, BorderLayout.CENTER);
         add(ai2Panel);
 
@@ -97,11 +123,17 @@ public class SolutionsPanel extends JPanel {
         // write the text in the JTextAreas to the file
         try (java.io.FileWriter writer = new java.io.FileWriter(fileName, true)) {
             writer.write("AI 1 Solution:\n");
+            writer.write("AI 1: " + ai1TextField.getText() + "\n");
             writer.write(ai1TextArea.getText() + "\n\n");
             writer.write("AI 2 Solution:\n");
+            writer.write("AI 2: " + ai2TextField.getText() + "\n");
             writer.write(ai2TextArea.getText() + "\n\n");
             writer.write("Correct Answer:\n");
             writer.write(userAnswerTextArea.getText() + "\n\n");
+            Window thisWindow = SwingUtilities.getWindowAncestor(this);
+            if (thisWindow != null) {
+                thisWindow.dispose();
+            }
         } catch (java.io.IOException e) {
             e.printStackTrace();
         }

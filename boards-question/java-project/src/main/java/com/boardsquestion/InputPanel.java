@@ -50,7 +50,8 @@ public class InputPanel extends JPanel {
     private JTextField labField;
     private JTextArea investigationsTxtArea;
     private JTextField inAdditionToField;
-    private JTextField rationaleTextField;
+    private JTextArea rationaleTextArea;
+    private JScrollPane rationaleScrollPane;
     private JComboBox<String> answerPromptComboBox;
 
     private JTextField[] possibleAnswers;
@@ -60,10 +61,15 @@ public class InputPanel extends JPanel {
     private JButton addSolutionsButton;
     private JButton exitButton;
     private SolutionsPanel solutionsPanel;  
+    private JDialog solutionsDialog;
     private String solutionsFileName; // Store the file name for solutions  
 
     public InputPanel() {
         ageField = new JTextField(TEXT_FIELD_COLUMNS);
+        rationaleTextArea = new JTextArea(5, TEXT_FIELD_COLUMNS);
+        rationaleTextArea.setLineWrap(true);
+        rationaleTextArea.setWrapStyleWord(true);
+        rationaleScrollPane = new JScrollPane(rationaleTextArea);
         PlainDocument ageDocument = (PlainDocument) ageField.getDocument();
         ageDocument.setDocumentFilter(new DocumentFilter() {
             @Override
@@ -114,7 +120,7 @@ public class InputPanel extends JPanel {
         JScrollPane investigationsScrollPane = new JScrollPane(investigationsTxtArea);
         investigationsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         inAdditionToField = new JTextField(TEXT_FIELD_COLUMNS);
-        rationaleTextField = new JTextField(TEXT_FIELD_COLUMNS);
+        // rationaleTextArea = new JTextField(TEXT_FIELD_COLUMNS);
         answerPromptComboBox = new JComboBox<>(loadAnswerPrompts());
         submitButton = new JButton("Submit");
         submitButton.setMnemonic(KeyEvent.VK_S);
@@ -236,7 +242,7 @@ public class InputPanel extends JPanel {
         left.gridy = row;
         right.gridy = row;
         add(new javax.swing.JLabel("Rationale:"), left);
-        add(rationaleTextField, right);
+        add(rationaleScrollPane, right);
 
         row++;
         java.awt.GridBagConstraints buttonRow = new java.awt.GridBagConstraints();
@@ -301,7 +307,7 @@ public class InputPanel extends JPanel {
         labField.setText("");
         investigationsTxtArea.setText("");
         inAdditionToField.setText("");
-        rationaleTextField.setText("");
+        rationaleTextArea.setText("");
         if (answerPromptComboBox.getItemCount() > 0) {
             answerPromptComboBox.setSelectedIndex(0);
         }
@@ -337,7 +343,7 @@ public class InputPanel extends JPanel {
             }
         }
 
-        String myExplanation = rationaleTextField.getText().trim();
+        String myExplanation = rationaleTextArea.getText().trim();
 
         ClinicalProblemModel model = new ClinicalProblemModel(
                 gender,
@@ -361,11 +367,13 @@ public class InputPanel extends JPanel {
     }
 
     private void handleAddSolutionsAction() {
-        Window parentWindow = javax.swing.SwingUtilities.getWindowAncestor(this);
-        JDialog solutionsDialog = new JDialog(parentWindow, "Solutions", JDialog.ModalityType.APPLICATION_MODAL);
-        solutionsDialog.add(solutionsPanel);
-        solutionsDialog.pack();
-        solutionsDialog.setLocationByPlatform(true);
+        if (solutionsDialog == null) {
+            Window parentWindow = javax.swing.SwingUtilities.getWindowAncestor(this);
+            solutionsDialog = new JDialog(parentWindow, "Solutions", JDialog.ModalityType.APPLICATION_MODAL);
+            solutionsDialog.add(solutionsPanel);
+            solutionsDialog.pack();
+            solutionsDialog.setLocationByPlatform(true);
+        }
         solutionsDialog.setVisible(true);
     }
 

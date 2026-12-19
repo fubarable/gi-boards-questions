@@ -9,3 +9,4 @@ Which eval should be done next?
 What workup is best to do next?
 Which test should be done next?
 What is the most likely complication?
+Which clinical condition is most likely to be associated with the findings in this patient?
